@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>NovaX Exchange - Asset Overview</title>
+  <title>MonzoExange - Portfolio Overview (Demo)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -14,7 +16,7 @@
     }
 
     body {
-      background-color: #0b1015;
+      background-color: #020617;
       color: #f5f5f5;
     }
 
@@ -23,14 +25,209 @@
       text-decoration: none;
     }
 
+    /* Simple animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    /* ---------- LOGIN SCREEN ---------- */
+    .login-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.16), transparent),
+        radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.18), transparent),
+        #020617;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: radial-gradient(circle at 0 0, #0f172a, #020617);
+      border-radius: 18px;
+      border: 1px solid #1f2937;
+      padding: 24px 24px 20px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.7);
+      animation: fadeUp 0.4s ease-out;
+    }
+
+    .login-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .login-logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 30%, #4ade80, #2563eb);
+      animation: glowPulse 2.8s infinite;
+    }
+
+    .login-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .login-subtitle {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .login-label {
+      font-size: 12px;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: #f9fafb;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .login-input::placeholder {
+      color: #6b7280;
+    }
+
+    .login-input:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.5);
+      background: #020814;
+    }
+
+    .login-field {
+      margin-bottom: 14px;
+    }
+
+    .login-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .login-remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .login-checkbox {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      accent-color: #22c55e;
+      cursor: pointer;
+    }
+
+    .login-link {
+      font-size: 11px;
+      color: #7dd3fc;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 9px 16px;
+      margin-top: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #020617;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.6);
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+    }
+
+    .login-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(34, 197, 94, 0.75);
+    }
+
+    .login-btn:active {
+      transform: translateY(0px);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+    }
+
+    .login-error {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #f87171;
+      min-height: 14px;
+    }
+
+    .login-note {
+      margin-top: 10px;
+      font-size: 10px;
+      color: #6b7280;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* hide helper class */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- MAIN APP (原来的内容) ---------- */
+
     .navbar {
       height: 56px;
-      background-color: #0f1720;
-      border-bottom: 1px solid #1f2933;
+      background-color: #020817;
+      border-bottom: 1px solid #111827;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background-image: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.9),
+        rgba(2, 6, 23, 0.9)
+      );
     }
 
     .nav-left {
@@ -52,6 +249,7 @@
       height: 24px;
       border-radius: 8px;
       background: radial-gradient(circle at 30% 30%, #4ade80, #2563eb);
+      animation: glowPulse 2.8s infinite;
     }
 
     .nav-links {
@@ -61,8 +259,25 @@
       color: #cbd5e1;
     }
 
-    .nav-links a:hover {
-      color: #ffffff;
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #22c55e, #38bdf8);
+      transition: width 0.18s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .nav-right {
@@ -88,11 +303,12 @@
     }
 
     .card {
-      background-color: #0f1720;
+      background: radial-gradient(circle at 0 0, #0f172a, #020617);
       border-radius: 16px;
-      border: 1px solid #1f2933;
+      border: 1px solid #1f2937;
       padding: 20px 22px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      animation: fadeUp 0.45s ease-out;
     }
 
     .card-header {
@@ -135,6 +351,7 @@
     .balance-value {
       font-size: 32px;
       font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
     .currency {
@@ -157,6 +374,7 @@
       display: flex;
       gap: 10px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -165,26 +383,30 @@
       padding: 7px 16px;
       font-size: 13px;
       cursor: pointer;
-      background: transparent;
+      background: rgba(15, 23, 42, 0.8);
       color: #e5e7eb;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s,
+        box-shadow 0.1s;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       border-color: transparent;
-      color: #0b1015;
+      color: #020617;
       font-weight: 500;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45);
     }
 
     .btn:hover {
       background-color: #111827;
       transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.6);
     }
 
     .btn-primary:hover {
       filter: brightness(1.05);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.6);
     }
 
     .time-range {
@@ -193,13 +415,14 @@
       gap: 8px;
       font-size: 11px;
       color: #6b7280;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .time-range span {
       padding: 3px 8px;
       border-radius: 999px;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
 
     .time-range span.active {
@@ -207,17 +430,24 @@
       color: #e5e7eb;
     }
 
-    .chart-placeholder {
-      height: 180px;
-      border-radius: 12px;
-      background: radial-gradient(circle at top, rgba(55, 65, 81, 0.5), #020617);
-      border: 1px dashed #1f2933;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      font-size: 13px;
+    .chart-container {
+      position: relative;
+      height: 210px;
       margin-bottom: 18px;
+    }
+
+    .chart-backdrop {
+      position: absolute;
+      inset: -1px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), #020617);
+      border: 1px solid #1f2933;
+      overflow: hidden;
+    }
+
+    .chart-container canvas {
+      position: relative;
+      z-index: 1;
     }
 
     .grid-two {
@@ -265,14 +495,16 @@
       color: #9ca3af;
       cursor: pointer;
       margin-bottom: 2px;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      transition: background 0.15s, color 0.15s, border-color 0.15s,
+        transform 0.1s;
     }
 
     .asset-tab.active {
-      background: #111827;
+      background: #0b1120;
       border-color: #1f2933;
       color: #e5e7eb;
       font-weight: 500;
+      transform: translateY(-1px);
     }
 
     .asset-table {
@@ -295,6 +527,11 @@
 
     .asset-table tbody tr {
       border-bottom: 1px solid #050814;
+      transition: background 0.12s;
+    }
+
+    .asset-table tbody tr:hover {
+      background-color: rgba(15, 23, 42, 0.85);
     }
 
     .asset-table tbody tr:last-child {
@@ -330,10 +567,49 @@
 
     .asset-table-wrapper {
       display: none;
+      animation: fadeUp 0.3s ease-out;
     }
 
     .asset-table-wrapper.active {
       display: block;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pagination-button {
+      border-radius: 999px;
+      border: 1px solid #1f2933;
+      padding: 3px 10px;
+      background: #020617;
+      cursor: pointer;
+      font-size: 11px;
+      color: #e5e7eb;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    }
+
+    .pagination-button:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .pagination-button:not(:disabled):hover {
+      background: #0b1120;
+      border-color: #22c55e;
+      transform: translateY(-1px);
     }
 
     /* Right column */
@@ -395,6 +671,22 @@
       background: #22c55e;
     }
 
+    /* Demo banner */
+    .demo-banner {
+      width: 100%;
+      background: linear-gradient(to right, rgba(248, 250, 252, 0.06), rgba(55, 65, 81, 0.3));
+      border-bottom: 1px solid #1f2933;
+      padding: 6px 32px;
+      font-size: 11px;
+      color: #e5e7eb;
+      text-align: center;
+    }
+
+    .demo-banner span {
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
     @media (max-width: 960px) {
       .main {
         grid-template-columns: 1fr;
@@ -404,6 +696,10 @@
     @media (max-width: 640px) {
       .navbar {
         padding: 0 16px;
+      }
+
+      .demo-banner {
+        padding: 6px 16px;
       }
 
       .main {
@@ -417,359 +713,540 @@
   </style>
 </head>
 <body>
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <div class="nav-left">
-      <div class="logo">
-        <div class="logo-icon"></div>
-        <span>NovaX Exchange</span>
+  <!-- LOGIN SCREEN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo-row">
+        <div class="login-logo-icon"></div>
+        <div>
+          <div class="login-title">Sign in to MonzoExange</div>
+          <div class="login-subtitle">Demo login · any email and password will work</div>
+        </div>
       </div>
-      <nav class="nav-links">
-        <a href="#">Overview</a>
-        <a href="#">Markets</a>
-        <a href="#">Trade</a>
-        <a href="#">Futures</a>
-        <a href="#">Earn</a>
-      </nav>
+
+      <form id="loginForm">
+        <div class="login-field">
+          <div class="login-label">Email</div>
+          <input
+            type="email"
+            id="loginEmail"
+            class="login-input"
+            placeholder="you@example.com"
+            autocomplete="username"
+          />
+        </div>
+        <div class="login-field">
+          <div class="login-label">Password</div>
+          <input
+            type="password"
+            id="loginPassword"
+            class="login-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <div class="login-footer-row">
+          <label class="login-remember">
+            <input type="checkbox" id="rememberMe" class="login-checkbox" />
+            <span>Remember on this device</span>
+          </label>
+          <span class="login-link">Forgot password? (demo)</span>
+        </div>
+
+        <button type="submit" class="login-btn">Sign in to MonzoExange</button>
+        <div class="login-error" id="loginError"></div>
+        <div class="login-note">
+          This page is for <strong>personal practice / UI demo only</strong>.
+          Do not enter real banking passwords or rely on this for actual balances.
+        </div>
+      </form>
     </div>
-    <div class="nav-right">
-      <span>Account: nvx***3092</span>
-      <div class="avatar"></div>
-    </div>
-  </header>
+  </div>
 
-  <!-- Main Content -->
-  <main class="main">
-    <!-- Left: Asset Overview -->
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">
-            Estimated total value
-            <span class="badge">Verified</span>
-          </div>
-          <div class="small">All wallets · Spot + Derivatives</div>
+  <!-- APP MAIN (隐藏，登录成功后显示) -->
+  <div id="appMain" class="hidden">
+    <!-- Top Navigation -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo">
+          <div class="logo-icon"></div>
+          <span>MonzoExange</span>
         </div>
-        <div class="small">Base currency: GBP ▾</div>
+        <nav class="nav-links">
+          <a href="#">Overview</a>
+          <a href="#">Markets</a>
+          <a href="#">Trade</a>
+          <a href="#">Futures</a>
+          <a href="#">Earn</a>
+        </nav>
       </div>
-
-      <div class="balance-row">
-        <span class="balance-value">416,371.11</span>
-        <span class="currency">GBP</span>
+      <div class="nav-right">
+        <span id="signedInUser">Signed in as: demo@user</span>
+        <span>Account: Yuyou3092</span>
+        <div class="avatar"></div>
       </div>
-      <div class="pnl-row">
-        Today's PnL:
-        <span class="pnl-positive">+£1,204.57 (+0.29%)</span>
-      </div>
+    </header>
 
-      <div class="actions">
-        <button class="btn btn-primary">Deposit</button>
-        <button class="btn">Withdraw</button>
-        <button class="btn">Transfer</button>
-        <button class="btn">Convert</button>
-      </div>
+       </div>
 
-      <div class="time-range">
-        <span class="active">1D</span>
-        <span>1W</span>
-        <span>1M</span>
-        <span>3M</span>
-        <span>1Y</span>
-      </div>
-
-      <div class="chart-placeholder">
-        Portfolio performance chart (placeholder)
-      </div>
-
-      <div class="grid-two">
-        <div>
-          <div class="stat-label">Spot wallet</div>
-          <div class="stat-value">£263,918.44</div>
-          <div class="stat-sub">7 assets · 64% of portfolio</div>
-        </div>
-        <div>
-          <div class="stat-label">Derivatives margin</div>
-          <div class="stat-value">£152,452.67</div>
-          <div class="stat-sub">Futures &amp; perpetuals · 36%</div>
-        </div>
-      </div>
-
-      <div class="grid-two" style="margin-top: 16px;">
-        <div>
-          <div class="stat-label">Available balance</div>
-          <div class="stat-value">£89,503.21</div>
-          <div class="stat-sub">Available for trading &amp; withdrawal</div>
-        </div>
-        <div>
-          <div class="stat-label">Unrealized PnL</div>
-          <div class="stat-value pnl-positive">+£3,114.88</div>
-          <div class="stat-sub">Across 5 open positions</div>
-        </div>
-      </div>
-
-      <!-- Clickable Asset List Section -->
-      <section class="asset-section">
-        <div class="card-header" style="padding: 0; margin-bottom: 8px;">
-          <div class="section-heading">Assets</div>
-          <div class="small">Click to switch between wallets</div>
-        </div>
-
-        <div class="asset-tabs">
-          <button class="asset-tab active" data-tab="spot">Spot</button>
-          <button class="asset-tab" data-tab="futures">Futures</button>
-          <button class="asset-tab" data-tab="earn">Earn</button>
-        </div>
-
-        <!-- Spot table -->
-        <div class="asset-table-wrapper active" data-content="spot">
-          <table class="asset-table">
-            <thead>
-              <tr>
-                <th>Asset</th>
-                <th>Balance</th>
-                <th>Value (GBP)</th>
-                <th>24h PnL</th>
-                <th>Allocation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="asset-symbol">BTC</div>
-                  <div class="asset-name">Bitcoin</div>
-                </td>
-                <td>3.2175</td>
-                <td>£173,240.80</td>
-                <td class="asset-pnl-positive">+£842.10</td>
-                <td><span class="asset-pill">41.6%</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">ETH</div>
-                  <div class="asset-name">Ethereum</div>
-                </td>
-                <td>48.3200</td>
-                <td>£72,910.35</td>
-                <td class="asset-pnl-positive">+£261.33</td>
-                <td><span class="asset-pill">17.5%</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">USDT</div>
-                  <div class="asset-name">Tether</div>
-                </td>
-                <td>59,284.11</td>
-                <td>£59,284.11</td>
-                <td class="asset-pnl-negative">-£21.04</td>
-                <td><span class="asset-pill">14.2%</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">SOL</div>
-                  <div class="asset-name">Solana</div>
-                </td>
-                <td>910.50</td>
-                <td>£32,482.18</td>
-                <td class="asset-pnl-positive">+£102.77</td>
-                <td><span class="asset-pill">7.8%</span></td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">Others</div>
-                  <div class="asset-name">ALT basket</div>
-                </td>
-                <td>—</td>
-                <td>£26,000.99</td>
-                <td class="asset-pnl-positive">+£19.41</td>
-                <td><span class="asset-pill">18.9%</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Futures table -->
-        <div class="asset-table-wrapper" data-content="futures">
-          <table class="asset-table">
-            <thead>
-              <tr>
-                <th>Contract</th>
-                <th>Position</th>
-                <th>Entry Price</th>
-                <th>Unrealized PnL</th>
-                <th>Margin (GBP)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="asset-symbol">BTC-PERP</div>
-                  <div class="asset-name">BTC perpetual</div>
-                </td>
-                <td>Long 1.5 BTC · 5x</td>
-                <td>£51,230.00</td>
-                <td class="asset-pnl-positive">+£1,782.44</td>
-                <td>£22,000.00</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">ETH-0625</div>
-                  <div class="asset-name">ETH quarterly</div>
-                </td>
-                <td>Short 20 ETH · 3x</td>
-                <td>£1,475.20</td>
-                <td class="asset-pnl-negative">-£412.10</td>
-                <td>£14,500.00</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">SOL-PERP</div>
-                  <div class="asset-name">SOL perpetual</div>
-                </td>
-                <td>Long 600 SOL · 4x</td>
-                <td>£32.80</td>
-                <td class="asset-pnl-positive">+£988.31</td>
-                <td>£9,800.00</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">INDEX-DEF</div>
-                  <div class="asset-name">DeFi index</div>
-                </td>
-                <td>Long 120 units · 2x</td>
-                <td>£245.10</td>
-                <td class="asset-pnl-positive">+£302.17</td>
-                <td>£6,900.00</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Earn table -->
-        <div class="asset-table-wrapper" data-content="earn">
-          <table class="asset-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Asset</th>
-                <th>Amount</th>
-                <th>Est. APR</th>
-                <th>Accrued (GBP)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="asset-symbol">Flexible Savings</div>
-                  <div class="asset-name">Daily payout</div>
-                </td>
-                <td>USDT</td>
-                <td>38,000.00</td>
-                <td>6.2%</td>
-                <td class="asset-pnl-positive">£218.34</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">Staked ETH</div>
-                  <div class="asset-name">Liquidity staking</div>
-                </td>
-                <td>stETH</td>
-                <td>12.5</td>
-                <td>4.1%</td>
-                <td class="asset-pnl-positive">£142.09</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">Launchpool</div>
-                  <div class="asset-name">New token farm</div>
-                </td>
-                <td>NXZ</td>
-                <td>82,000</td>
-                <td>Variable</td>
-                <td class="asset-pnl-positive">£73.55</td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="asset-symbol">Fixed-term Vault</div>
-                  <div class="asset-name">90 days</div>
-                </td>
-                <td>BTC</td>
-                <td>0.35</td>
-                <td>3.5%</td>
-                <td class="asset-pnl-positive">£96.77</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </section>
-
-    <!-- Right: Sidebar -->
-    <aside>
-      <section class="card" style="margin-bottom: 18px;">
-        <div class="card-header">
-          <div class="section-heading">Account summary</div>
-        </div>
-        <div class="wallet-meta">
-          <span><span class="dot"></span> Identity: Verified</span>
-          <span>Fee tier: Regular user</span>
-          <span>Futures level: Level 3</span>
-          <span>Country/Region: United Kingdom</span>
-        </div>
-        <div class="small">Security: 2FA enabled · Anti-phishing code active</div>
-      </section>
-
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Left: Asset Overview -->
       <section class="card">
         <div class="card-header">
-          <div class="section-heading">Announcements</div>
-          <span class="small">More ▾</span>
-        </div>
-        <div class="announcement-item">
-          <div class="announcement-date">12/03/2025</div>
-          <div class="announcement-title">
-            NovaX to upgrade portfolio analytics dashboard
+          <div>
+            <div class="card-title">
+              Available balance
+            </div>
+            <div class="small">All wallets · Spot + Derivatives</div>
           </div>
-          <span class="label-chip">Platform update</span>
+          <div class="small">Base currency: GBP ▾</div>
         </div>
-        <div class="announcement-item">
-          <div class="announcement-date">10/03/2025</div>
-          <div class="announcement-title">
-            New perpetual contracts listing for BTC, ETH &amp; SOL
+
+        <div class="balance-row">
+          <span class="balance-value" id="balanceValue">416,371.11</span>
+          <span class="currency">GBP</span>
+        </div>
+        <div class="pnl-row">
+          Today's PnL:
+          <span class="pnl-positive" id="pnlText">+£1,204.57 (+0.29%)</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary">Deposit</button>
+          <button class="btn">Withdraw</button>
+          <button class="btn">Transfer</button>
+          <button class="btn">Convert</button>
+        </div>
+
+        <div class="time-range" id="timeRange">
+          <span class="active" data-range="1D">1D</span>
+          <span data-range="1W">1W</span>
+          <span data-range="1M">1M</span>
+          <span data-range="3M">3M</span>
+          <span data-range="1Y">1Y</span>
+        </div>
+
+        <!-- Animated chart -->
+        <div class="chart-container">
+          <div class="chart-backdrop"></div>
+          <canvas id="portfolioChart"></canvas>
+        </div>
+
+        <div class="grid-two">
+          <div>
+            <div class="stat-label">Spot wallet</div>
+            <div class="stat-value">416,371.11</div>
+            <div class="stat-sub">7 assets · 64% of portfolio</div>
           </div>
-          <span class="label-chip">Derivatives</span>
-        </div>
-        <div class="announcement-item">
-          <div class="announcement-date">05/03/2025</div>
-          <div class="announcement-title">
-            Changes to maker &amp; taker fee schedule
+          <div>
+            <div class="stat-label">Derivatives margin</div>
+            <div class="stat-value">£416,371.11</div>
+            <div class="stat-sub">Futures &amp; perpetuals · 36%</div>
           </div>
-          <span class="label-chip">Fees</span>
         </div>
-        <div class="announcement-item">
-          <div class="announcement-date">28/02/2025</div>
-          <div class="announcement-title">
-            Security reminder: Protect your API keys
+
+        <div class="grid-two" style="margin-top: 16px;">
+          <div>
+            <div class="stat-label">Available balance</div>
+            <div class="stat-value">£416,371.11</div>
+            <div class="stat-sub">Available for trading &amp; withdrawal</div>
           </div>
-          <span class="label-chip">Security</span>
+          <div>
+            <div class="stat-label">Unrealized PnL</div>
+            <div class="stat-value pnl-positive">+£3,114.88</div>
+            <div class="stat-sub">Across 5 open positions</div>
+          </div>
         </div>
+
+        <!-- Clickable & paginated Asset List Section -->
+        <section class="asset-section">
+          <div class="card-header" style="padding: 0; margin-bottom: 8px;">
+            <div class="section-heading">Assets</div>
+            <div class="small">Click tabs · Spot list has pagination</div>
+          </div>
+
+          <div class="asset-tabs">
+            <button class="asset-tab active" data-tab="spot">Spot</button>
+            <button class="asset-tab" data-tab="futures">Futures</button>
+            <button class="asset-tab" data-tab="earn">Earn</button>
+          </div>
+
+          <!-- Spot table (paginated, rows rendered by JS) -->
+          <div class="asset-table-wrapper active" data-content="spot">
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Balance</th>
+                  <th>Value (GBP)</th>
+                  <th>24h PnL</th>
+                  <th>Allocation</th>
+                </tr>
+              </thead>
+              <tbody id="spotTableBody">
+                <!-- JS will inject rows here -->
+              </tbody>
+            </table>
+            <div class="pagination">
+              <div id="spotPageInfo">Page 1</div>
+              <div class="pagination-buttons">
+                <button class="pagination-button" id="spotPrev">Prev</button>
+                <button class="pagination-button" id="spotNext">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Futures table -->
+          <div class="asset-table-wrapper" data-content="futures">
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th>Contract</th>
+                  <th>Position</th>
+                  <th>Entry Price</th>
+                  <th>Unrealized PnL</th>
+                  <th>Margin (GBP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">BTC-PERP</div>
+                    <div class="asset-name">BTC perpetual</div>
+                  </td>
+                  <td>Long 1.5 BTC · 5x</td>
+                  <td>£51,230.00</td>
+                  <td class="asset-pnl-positive">+£1,782.44</td>
+                  <td>£22,000.00</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">ETH-0625</div>
+                    <div class="asset-name">ETH quarterly</div>
+                  </td>
+                  <td>Short 20 ETH · 3x</td>
+                  <td>£1,475.20</td>
+                  <td class="asset-pnl-negative">-£412.10</td>
+                  <td>£14,500.00</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">SOL-PERP</div>
+                    <div class="asset-name">SOL perpetual</div>
+                  </td>
+                  <td>Long 600 SOL · 4x</td>
+                  <td>£32.80</td>
+                  <td class="asset-pnl-positive">+£988.31</td>
+                  <td>£9,800.00</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">INDEX-DEF</div>
+                    <div class="asset-name">DeFi index</div>
+                  </td>
+                  <td>Long 120 units · 2x</td>
+                  <td>£245.10</td>
+                  <td class="asset-pnl-positive">+£302.17</td>
+                  <td>£6,900.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Earn table -->
+          <div class="asset-table-wrapper" data-content="earn">
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Asset</th>
+                  <th>Amount</th>
+                  <th>Est. APR</th>
+                  <th>Accrued (GBP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">Flexible Savings</div>
+                    <div class="asset-name">Daily payout</div>
+                  </td>
+                  <td>USDT</td>
+                  <td>38,000.00</td>
+                  <td>6.2%</td>
+                  <td class="asset-pnl-positive">£218.34</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">Staked ETH</div>
+                    <div class="asset-name">Liquidity staking</div>
+                  </td>
+                  <td>stETH</td>
+                  <td>12.5</td>
+                  <td>4.1%</td>
+                  <td class="asset-pnl-positive">£142.09</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">Launchpool</div>
+                    <div class="asset-name">New token farm</div>
+                  </td>
+                  <td>NXZ</td>
+                  <td>82,000</td>
+                  <td>Variable</td>
+                  <td class="asset-pnl-positive">£73.55</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="asset-symbol">Fixed-term Vault</div>
+                    <div class="asset-name">90 days</div>
+                  </td>
+                  <td>BTC</td>
+                  <td>0.35</td>
+                  <td>3.5%</td>
+                  <td class="asset-pnl-positive">£96.77</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </section>
-    </aside>
-  </main>
+
+      <!-- Right: Sidebar -->
+      <aside>
+        <section class="card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <div class="section-heading">Account summary</div>
+          </div>
+          <div class="wallet-meta">
+            <span><span class="dot"></span> Identity: Verified</span>
+            <span>Fee tier: Regular user</span>
+            <span>Futures level: Level 3</span>
+            <span>Country/Region: United Kingdom</span>
+          </div>
+          <div class="small">Security: 2FA enabled · Anti-phishing code active</div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="section-heading">Announcements</div>
+            <span class="small">More ▾</span>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-date">12/03/2025</div>
+            <div class="announcement-title">
+              MonzoExange to upgrade portfolio analytics dashboard
+            </div>
+            <span class="label-chip">Platform update</span>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-date">10/03/2025</div>
+            <div class="announcement-title">
+              New perpetual contracts listing for BTC, ETH &amp; SOL
+            </div>
+            <span class="label-chip">Derivatives</span>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-date">05/03/2025</div>
+            <div class="announcement-title">
+              Changes to maker &amp; taker fee schedule on MonzoExange
+            </div>
+            <span class="label-chip">Fees</span>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-date">28/02/2025</div>
+            <div class="announcement-title">
+              Security reminder: Protect your API keys
+            </div>
+            <span class="label-chip">Security</span>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
 
   <script>
-    // Simple tab switching logic
+    // ---------- Simple login logic (front-end only, demo) ----------
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const loginScreen = document.getElementById("loginScreen");
+    const appMain = document.getElementById("appMain");
+    const signedInUser = document.getElementById("signedInUser");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      if (!email || !password) {
+        loginError.textContent = "Please enter both email and password (demo can be anything).";
+        return;
+      }
+
+      // Demo: just accept any email + password
+      loginError.textContent = "";
+      if (signedInUser) {
+        signedInUser.textContent = "Signed in as: " + email;
+      }
+
+      // Hide login, show app
+      loginScreen.classList.add("hidden");
+      appMain.classList.remove("hidden");
+    });
+
+    // ---------- Balance "count-up" animation ----------
+    function animateNumber(element, finalValue, duration) {
+      const clean = (v) => parseFloat(String(v).replace(/,/g, ""));
+      const target = clean(finalValue);
+      const start = 0;
+      const startTime = performance.now();
+
+      function formatNumber(num) {
+        return num.toLocaleString("en-GB", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function frame(time) {
+        const progress = Math.min((time - startTime) / duration, 1);
+        const current = start + (target - start) * progress;
+        element.textContent = formatNumber(current);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const balanceElement = document.getElementById("balanceValue");
+    if (balanceElement) {
+      animateNumber(balanceElement, "416371.11", 900);
+    }
+
+    // ---------- Chart.js portfolio chart with time range ----------
+    const chartCtx = document.getElementById("portfolioChart").getContext("2d");
+
+    const datasetByRange = {
+      "1D": {
+        labels: ["09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"],
+        data: [412800, 413200, 414050, 413600, 414900, 415200, 416371],
+      },
+      "1W": {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        data: [398000, 404500, 409200, 410400, 412300, 414700, 416371],
+      },
+      "1M": {
+        labels: ["W1", "W2", "W3", "W4"],
+        data: [372000, 384200, 399500, 416371],
+      },
+      "3M": {
+        labels: ["M-3", "M-2", "M-1", "Now"],
+        data: [322000, 351200, 389800, 416371],
+      },
+      "1Y": {
+        labels: ["Q1", "Q2", "Q3", "Q4"],
+        data: [241000, 295500, 346400, 416371],
+      },
+    };
+
+    const gradient = chartCtx.createLinearGradient(0, 0, 0, 210);
+    gradient.addColorStop(0, "rgba(56, 189, 248, 0.35)");
+    gradient.addColorStop(1, "rgba(15, 23, 42, 0)");
+
+    let portfolioChart = new Chart(chartCtx, {
+      type: "line",
+      data: {
+        labels: datasetByRange["1D"].labels,
+        datasets: [
+          {
+            label: "Portfolio value (GBP)",
+            data: datasetByRange["1D"].data,
+            fill: true,
+            backgroundColor: gradient,
+            borderColor: "#22c55e",
+            borderWidth: 1.6,
+            tension: 0.35,
+            pointRadius: 0,
+            pointHitRadius: 12,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: "index",
+            intersect: false,
+            callbacks: {
+              label: (ctx) =>
+                " £" +
+                ctx.raw.toLocaleString("en-GB", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                }),
+            },
+          },
+        },
+        scales: {
+          x: {
+            display: true,
+            grid: { display: false },
+            ticks: {
+              color: "#9ca3af",
+              font: { size: 10 },
+            },
+          },
+          y: {
+            display: true,
+            grid: { color: "rgba(15, 23, 42, 0.8)" },
+            ticks: {
+              color: "#6b7280",
+              font: { size: 9 },
+              callback: function (value) {
+                return "£" + value / 1000 + "k";
+              },
+            },
+          },
+        },
+        interaction: {
+          mode: "index",
+          intersect: false,
+        },
+      },
+    });
+
+    // Time range tab switching
+    document.getElementById("timeRange").addEventListener("click", (e) => {
+      const btn = e.target;
+      if (!btn.dataset.range) return;
+      const range = btn.dataset.range;
+
+      document
+        .querySelectorAll("#timeRange span")
+        .forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+
+      const dataset = datasetByRange[range];
+      portfolioChart.data.labels = dataset.labels;
+      portfolioChart.data.datasets[0].data = dataset.data;
+      portfolioChart.update();
+    });
+
+    // ---------- Asset tabs (Spot/Futures/Earn) ----------
     const tabs = document.querySelectorAll(".asset-tab");
     const tables = document.querySelectorAll(".asset-table-wrapper");
 
-    tabs.forEach(tab => {
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const target = tab.getAttribute("data-tab");
-
-        // update tab active state
-        tabs.forEach(t => t.classList.remove("active"));
+        tabs.forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
 
-        // show / hide tables
-        tables.forEach(table => {
+        tables.forEach((table) => {
           if (table.getAttribute("data-content") === target) {
             table.classList.add("active");
           } else {
@@ -778,6 +1255,161 @@
         });
       });
     });
+
+    // ---------- Spot list data & pagination ----------
+    const spotAssets = [
+      {
+        symbol: "BTC",
+        name: "Bitcoin",
+        balance: "3.2175",
+        value: 173240.8,
+        pnl: 842.1,
+        allocation: "41.6%",
+      },
+      {
+        symbol: "ETH",
+        name: "Ethereum",
+        balance: "48.3200",
+        value: 72910.35,
+        pnl: 261.33,
+        allocation: "17.5%",
+      },
+      {
+        symbol: "USDT",
+        name: "Tether",
+        balance: "59,284.11",
+        value: 59284.11,
+        pnl: -21.04,
+        allocation: "14.2%",
+      },
+      {
+        symbol: "SOL",
+        name: "Solana",
+        balance: "910.50",
+        value: 32482.18,
+        pnl: 102.77,
+        allocation: "7.8%",
+      },
+      {
+        symbol: "OP",
+        name: "Optimism",
+        balance: "4,320.00",
+        value: 8980.31,
+        pnl: 44.91,
+        allocation: "2.1%",
+      },
+      {
+        symbol: "ARB",
+        name: "Arbitrum",
+        balance: "5,840.00",
+        value: 11240.52,
+        pnl: -63.72,
+        allocation: "2.7%",
+      },
+      {
+        symbol: "LINK",
+        name: "Chainlink",
+        balance: "980.00",
+        value: 12110.44,
+        pnl: 31.18,
+        allocation: "2.9%",
+      },
+      {
+        symbol: "TON",
+        name: "Toncoin",
+        balance: "1,220.90",
+        value: 13452.92,
+        pnl: 66.33,
+        allocation: "3.1%",
+      },
+      {
+        symbol: "RUNE",
+        name: "THORChain",
+        balance: "2,010.00",
+        value: 9230.12,
+        pnl: -42.19,
+        allocation: "2.0%",
+      },
+      {
+        symbol: "ALT",
+        name: "Alt basket",
+        balance: "—",
+        value: 26000.99,
+        pnl: 19.41,
+        allocation: "18.9%",
+      },
+    ];
+
+    const pageSize = 5;
+    let currentPage = 1;
+    const totalPages = Math.ceil(spotAssets.length / pageSize);
+
+    const spotTableBody = document.getElementById("spotTableBody");
+    const spotPageInfo = document.getElementById("spotPageInfo");
+    const spotPrev = document.getElementById("spotPrev");
+    const spotNext = document.getElementById("spotNext");
+
+    function renderSpotPage(page) {
+      const start = (page - 1) * pageSize;
+      const end = start + pageSize;
+      const rows = spotAssets.slice(start, end);
+
+      spotTableBody.innerHTML = "";
+      rows.forEach((asset) => {
+        const tr = document.createElement("tr");
+
+        const pnlClass =
+          asset.pnl > 0
+            ? "asset-pnl-positive"
+            : asset.pnl < 0
+            ? "asset-pnl-negative"
+            : "";
+
+        tr.innerHTML = `
+          <td>
+            <div class="asset-symbol">${asset.symbol}</div>
+            <div class="asset-name">${asset.name}</div>
+          </td>
+          <td>${asset.balance}</td>
+          <td>£${asset.value.toLocaleString("en-GB", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}</td>
+          <td class="${pnlClass}">
+            ${asset.pnl > 0 ? "+" : asset.pnl < 0 ? "−" : ""}£${Math.abs(
+          asset.pnl
+        ).toLocaleString("en-GB", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}
+          </td>
+          <td><span class="asset-pill">${asset.allocation}</span></td>
+        `;
+        spotTableBody.appendChild(tr);
+      });
+
+      spotPageInfo.textContent = `Page ${page} of ${totalPages}`;
+      spotPrev.disabled = page === 1;
+      spotNext.disabled = page === totalPages;
+    }
+
+    if (spotTableBody) {
+      renderSpotPage(currentPage);
+
+      spotPrev.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderSpotPage(currentPage);
+        }
+      });
+
+      spotNext.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderSpotPage(currentPage);
+        }
+      });
+    }
   </script>
 </body>
 </html>
