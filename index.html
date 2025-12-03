@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NovaX Exchange - Asset Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b1015;
+      color: #f5f5f5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navbar {
+      height: 56px;
+      background-color: #0f1720;
+      border-bottom: 1px solid #1f2933;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 30% 30%, #4ade80, #2563eb);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #22d3ee, #4f46e5);
+    }
+
+    .main {
+      padding: 24px 32px 40px;
+      display: grid;
+      grid-template-columns: 2.5fr 1.2fr;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #0f1720;
+      border-radius: 16px;
+      border: 1px solid #1f2933;
+      padding: 20px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .small {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .balance-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .balance-value {
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .currency {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .pnl-row {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    .pnl-positive {
+      color: #4ade80;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid #374151;
+      padding: 7px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: #e5e7eb;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: transparent;
+      color: #0b1015;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background-color: #111827;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .time-range {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .time-range span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .time-range span.active {
+      background-color: #111827;
+      color: #e5e7eb;
+    }
+
+    .chart-placeholder {
+      height: 180px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(55, 65, 81, 0.5), #020617);
+      border: 1px dashed #1f2933;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.3fr 1.1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    /* Asset tabs & tables */
+    .asset-section {
+      margin-top: 22px;
+    }
+
+    .asset-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #111827;
+      padding-bottom: 4px;
+    }
+
+    .asset-tab {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #9ca3af;
+      cursor: pointer;
+      margin-bottom: 2px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .asset-tab.active {
+      background: #111827;
+      border-color: #1f2933;
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .asset-table thead {
+      color: #9ca3af;
+      border-bottom: 1px solid #111827;
+    }
+
+    .asset-table th,
+    .asset-table td {
+      padding: 6px 4px;
+      text-align: left;
+    }
+
+    .asset-table tbody tr {
+      border-bottom: 1px solid #050814;
+    }
+
+    .asset-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .asset-symbol {
+      font-weight: 500;
+    }
+
+    .asset-name {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .asset-pnl-positive {
+      color: #4ade80;
+      font-weight: 500;
+    }
+
+    .asset-pnl-negative {
+      color: #f87171;
+      font-weight: 500;
+    }
+
+    .asset-pill {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 2px 6px;
+      border: 1px solid #1f2933;
+      color: #9ca3af;
+    }
+
+    .asset-table-wrapper {
+      display: none;
+    }
+
+    .asset-table-wrapper.active {
+      display: block;
+    }
+
+    /* Right column */
+    .announcement-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #111827;
+    }
+
+    .announcement-item:last-child {
+      border-bottom: none;
+    }
+
+    .announcement-date {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .announcement-title {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .label-chip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #1f2933;
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .wallet-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .wallet-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    @media (max-width: 960px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0 16px;
+      }
+
+      .main {
+        padding: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <span>NovaX Exchange</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#">Overview</a>
+        <a href="#">Markets</a>
+        <a href="#">Trade</a>
+        <a href="#">Futures</a>
+        <a href="#">Earn</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <span>Account: nvx***3092</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Left: Asset Overview -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            Estimated total value
+            <span class="badge">Verified</span>
+          </div>
+          <div class="small">All wallets · Spot + Derivatives</div>
+        </div>
+        <div class="small">Base currency: GBP ▾</div>
+      </div>
+
+      <div class="balance-row">
+        <span class="balance-value">416,371.11</span>
+        <span class="currency">GBP</span>
+      </div>
+      <div class="pnl-row">
+        Today's PnL:
+        <span class="pnl-positive">+£1,204.57 (+0.29%)</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary">Deposit</button>
+        <button class="btn">Withdraw</button>
+        <button class="btn">Transfer</button>
+        <button class="btn">Convert</button>
+      </div>
+
+      <div class="time-range">
+        <span class="active">1D</span>
+        <span>1W</span>
+        <span>1M</span>
+        <span>3M</span>
+        <span>1Y</span>
+      </div>
+
+      <div class="chart-placeholder">
+        Portfolio performance chart (placeholder)
+      </div>
+
+      <div class="grid-two">
+        <div>
+          <div class="stat-label">Spot wallet</div>
+          <div class="stat-value">£263,918.44</div>
+          <div class="stat-sub">7 assets · 64% of portfolio</div>
+        </div>
+        <div>
+          <div class="stat-label">Derivatives margin</div>
+          <div class="stat-value">£152,452.67</div>
+          <div class="stat-sub">Futures &amp; perpetuals · 36%</div>
+        </div>
+      </div>
+
+      <div class="grid-two" style="margin-top: 16px;">
+        <div>
+          <div class="stat-label">Available balance</div>
+          <div class="stat-value">£89,503.21</div>
+          <div class="stat-sub">Available for trading &amp; withdrawal</div>
+        </div>
+        <div>
+          <div class="stat-label">Unrealized PnL</div>
+          <div class="stat-value pnl-positive">+£3,114.88</div>
+          <div class="stat-sub">Across 5 open positions</div>
+        </div>
+      </div>
+
+      <!-- Clickable Asset List Section -->
+      <section class="asset-section">
+        <div class="card-header" style="padding: 0; margin-bottom: 8px;">
+          <div class="section-heading">Assets</div>
+          <div class="small">Click to switch between wallets</div>
+        </div>
+
+        <div class="asset-tabs">
+          <button class="asset-tab active" data-tab="spot">Spot</button>
+          <button class="asset-tab" data-tab="futures">Futures</button>
+          <button class="asset-tab" data-tab="earn">Earn</button>
+        </div>
+
+        <!-- Spot table -->
+        <div class="asset-table-wrapper active" data-content="spot">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Balance</th>
+                <th>Value (GBP)</th>
+                <th>24h PnL</th>
+                <th>Allocation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="asset-symbol">BTC</div>
+                  <div class="asset-name">Bitcoin</div>
+                </td>
+                <td>3.2175</td>
+                <td>£173,240.80</td>
+                <td class="asset-pnl-positive">+£842.10</td>
+                <td><span class="asset-pill">41.6%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">ETH</div>
+                  <div class="asset-name">Ethereum</div>
+                </td>
+                <td>48.3200</td>
+                <td>£72,910.35</td>
+                <td class="asset-pnl-positive">+£261.33</td>
+                <td><span class="asset-pill">17.5%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">USDT</div>
+                  <div class="asset-name">Tether</div>
+                </td>
+                <td>59,284.11</td>
+                <td>£59,284.11</td>
+                <td class="asset-pnl-negative">-£21.04</td>
+                <td><span class="asset-pill">14.2%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">SOL</div>
+                  <div class="asset-name">Solana</div>
+                </td>
+                <td>910.50</td>
+                <td>£32,482.18</td>
+                <td class="asset-pnl-positive">+£102.77</td>
+                <td><span class="asset-pill">7.8%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">Others</div>
+                  <div class="asset-name">ALT basket</div>
+                </td>
+                <td>—</td>
+                <td>£26,000.99</td>
+                <td class="asset-pnl-positive">+£19.41</td>
+                <td><span class="asset-pill">18.9%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Futures table -->
+        <div class="asset-table-wrapper" data-content="futures">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Position</th>
+                <th>Entry Price</th>
+                <th>Unrealized PnL</th>
+                <th>Margin (GBP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="asset-symbol">BTC-PERP</div>
+                  <div class="asset-name">BTC perpetual</div>
+                </td>
+                <td>Long 1.5 BTC · 5x</td>
+                <td>£51,230.00</td>
+                <td class="asset-pnl-positive">+£1,782.44</td>
+                <td>£22,000.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">ETH-0625</div>
+                  <div class="asset-name">ETH quarterly</div>
+                </td>
+                <td>Short 20 ETH · 3x</td>
+                <td>£1,475.20</td>
+                <td class="asset-pnl-negative">-£412.10</td>
+                <td>£14,500.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">SOL-PERP</div>
+                  <div class="asset-name">SOL perpetual</div>
+                </td>
+                <td>Long 600 SOL · 4x</td>
+                <td>£32.80</td>
+                <td class="asset-pnl-positive">+£988.31</td>
+                <td>£9,800.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">INDEX-DEF</div>
+                  <div class="asset-name">DeFi index</div>
+                </td>
+                <td>Long 120 units · 2x</td>
+                <td>£245.10</td>
+                <td class="asset-pnl-positive">+£302.17</td>
+                <td>£6,900.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Earn table -->
+        <div class="asset-table-wrapper" data-content="earn">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Asset</th>
+                <th>Amount</th>
+                <th>Est. APR</th>
+                <th>Accrued (GBP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="asset-symbol">Flexible Savings</div>
+                  <div class="asset-name">Daily payout</div>
+                </td>
+                <td>USDT</td>
+                <td>38,000.00</td>
+                <td>6.2%</td>
+                <td class="asset-pnl-positive">£218.34</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">Staked ETH</div>
+                  <div class="asset-name">Liquidity staking</div>
+                </td>
+                <td>stETH</td>
+                <td>12.5</td>
+                <td>4.1%</td>
+                <td class="asset-pnl-positive">£142.09</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">Launchpool</div>
+                  <div class="asset-name">New token farm</div>
+                </td>
+                <td>NXZ</td>
+                <td>82,000</td>
+                <td>Variable</td>
+                <td class="asset-pnl-positive">£73.55</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="asset-symbol">Fixed-term Vault</div>
+                  <div class="asset-name">90 days</div>
+                </td>
+                <td>BTC</td>
+                <td>0.35</td>
+                <td>3.5%</td>
+                <td class="asset-pnl-positive">£96.77</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Right: Sidebar -->
+    <aside>
+      <section class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <div class="section-heading">Account summary</div>
+        </div>
+        <div class="wallet-meta">
+          <span><span class="dot"></span> Identity: Verified</span>
+          <span>Fee tier: Regular user</span>
+          <span>Futures level: Level 3</span>
+          <span>Country/Region: United Kingdom</span>
+        </div>
+        <div class="small">Security: 2FA enabled · Anti-phishing code active</div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="section-heading">Announcements</div>
+          <span class="small">More ▾</span>
+        </div>
+        <div class="announcement-item">
+          <div class="announcement-date">12/03/2025</div>
+          <div class="announcement-title">
+            NovaX to upgrade portfolio analytics dashboard
+          </div>
+          <span class="label-chip">Platform update</span>
+        </div>
+        <div class="announcement-item">
+          <div class="announcement-date">10/03/2025</div>
+          <div class="announcement-title">
+            New perpetual contracts listing for BTC, ETH &amp; SOL
+          </div>
+          <span class="label-chip">Derivatives</span>
+        </div>
+        <div class="announcement-item">
+          <div class="announcement-date">05/03/2025</div>
+          <div class="announcement-title">
+            Changes to maker &amp; taker fee schedule
+          </div>
+          <span class="label-chip">Fees</span>
+        </div>
+        <div class="announcement-item">
+          <div class="announcement-date">28/02/2025</div>
+          <div class="announcement-title">
+            Security reminder: Protect your API keys
+          </div>
+          <span class="label-chip">Security</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    // Simple tab switching logic
+    const tabs = document.querySelectorAll(".asset-tab");
+    const tables = document.querySelectorAll(".asset-table-wrapper");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+
+        // update tab active state
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        // show / hide tables
+        tables.forEach(table => {
+          if (table.getAttribute("data-content") === target) {
+            table.classList.add("active");
+          } else {
+            table.classList.remove("active");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
